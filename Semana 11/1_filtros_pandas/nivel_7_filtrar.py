@@ -19,6 +19,8 @@ def aprobados(ruta, minimo):
     """Estudiantes con promedio mayor o igual que 'minimo'."""
     notas = notas_con_promedio(ruta)    # cascada: nivel 6
     # su código aquí
+    filtro = notas["promedio"] >= minimo
+    notas = notas[filtro]
     return notas
 
 

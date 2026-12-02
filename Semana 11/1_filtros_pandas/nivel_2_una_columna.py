@@ -12,10 +12,15 @@ Ejecute desde la carpeta material_estudiante:  python 1_filtros_pandas/nivel_2_u
 """
 import pandas as pd
 
-notas = pd.read_csv("notas.csv")
+from pathlib import Path 
+ 
+# complete el hueco con la función de pandas que lee un archivo csv
+ARCHIVO_CSV = Path(__file__).with_name("notas.csv") 
+notas = pd.read_csv(ARCHIVO_CSV) 
 
 # 1. Seleccione la columna "nombre" y guárdela en la variable nombres
-nombres = notas[____]
+filtro = ['nombre','examen']
+nombres = notas[filtro]
 
 # 2. Mire el resultado (estas líneas ya están listas)
 print(nombres.head(3))

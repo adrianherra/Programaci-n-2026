@@ -13,10 +13,14 @@ Ejecute desde la carpeta material_estudiante:  python 1_filtros_pandas/nivel_3_v
 """
 import pandas as pd
 
-notas = pd.read_csv("notas.csv")
+from pathlib import Path 
+
+ARCHIVO_CSV = Path(__file__).with_name("notas.csv") 
+notas = pd.read_csv(ARCHIVO_CSV)
 
 # 1. Seleccione las columnas "nombre" y "examen" y guárdelas en la variable resultado
-resultado = notas[____]
+filtro = ['nombre','examen','proyecto']
+nombres = notas[filtro]
 
 # 2. Mire el resultado (esta línea ya está lista)
-print(resultado.head(3))
+print(nombres.head(3)) 

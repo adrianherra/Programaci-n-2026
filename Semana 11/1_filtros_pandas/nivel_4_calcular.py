@@ -12,14 +12,22 @@ Ejecute desde la carpeta material_estudiante:  python 1_filtros_pandas/nivel_4_c
 """
 import pandas as pd
 
-notas = pd.read_csv("notas.csv")
+from pathlib import Path 
+
+ARCHIVO_CSV = Path(__file__).with_name("notas.csv") 
+notas = pd.read_csv(ARCHIVO_CSV)
 
 # 1. Promedio de la columna examen (complete los dos huecos)
-promedio_examen = notas[____].____()
+promedio_examen = notas["examen"].mean()
 
 # 2. Ahora usted solo: promedio de la columna tarea
-promedio_tarea = 0      # reemplace el 0 por su código
+promedio_tarea = notas["tarea"].mean()      # reemplace el 0 por su código
+proyecto_mas_alta = notas["proyecto"].max()     
+
 
 # 3. Mire los resultados (estas líneas ya están listas)
 print("Examen:", round(promedio_examen, 2))
 print("Tarea:", round(promedio_tarea, 2))
+print("Proyecto más alta:", proyecto_mas_alta)
+
+ 
