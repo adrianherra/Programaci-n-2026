@@ -14,7 +14,7 @@ import os
 import runpy
 import sys
 from pathlib import Path
-
+ 
 BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE / "1_filtros_pandas"))   # para que los niveles se importen entre sí
 NOTAS = ["tarea", "practica", "proyecto", "examen"]

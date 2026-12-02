@@ -14,7 +14,7 @@ Ejecute desde la carpeta material_estudiante:  python 1_filtros_pandas/nivel_6_c
 """
 import pandas as pd
 from nivel_5_funcion_cargar import cargar_notas
-
+ 
 
 def notas_con_promedio(ruta):
     """Notas con la columna 'promedio'."""
