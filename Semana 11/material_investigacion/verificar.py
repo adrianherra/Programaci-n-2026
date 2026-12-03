@@ -1,9 +1,9 @@
 """Verificador de la Investigación. Da una pista cuando algo falla; no entrega la solución.
 
     python verificar.py
-
+  
 Ejecútelo desde la carpeta material_investigacion, cuantas veces quiera.
-"""
+""" 
 import csv
 import importlib.util
 import subprocess
