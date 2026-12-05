@@ -17,4 +17,25 @@ Compruebe: python verificar.py r3
 """
 
 # Escriba TODO su código debajo de esta línea
+import pandas as pd
 
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+datos = pd.read_csv(RUTA)
+
+MI_ANIO = 1969
+
+filtro = datos["Año"] >= MI_ANIO
+desde_mi_anio = datos[filtro]
+
+filtro = datos["Defunciones"] > 25000
+muchas_defunciones = datos[filtro]
+
+filtro = datos["Año"] == 2020
+registro_2020 = datos[filtro]
+
+print(f"Nacimientos desde {MI_ANIO}: \n", desde_mi_anio) 
+print("Muchas defunciones: \n", muchas_defunciones)
+print("Registro 2020: \n", registro_2020)

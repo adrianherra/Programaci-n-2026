@@ -18,4 +18,17 @@ Compruebe: python verificar.py g1
 """
 
 # Escriba TODO su código debajo de esta línea
+import pandas as pd
 
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+datos = pd.read_csv(RUTA)
+
+print("Primeras 5 filas:\n", datos.head(5))  # las primeras 5 filas
+
+print("Últimas 3 filasa:\n", datos.tail(3))  # las últimas 3 filas
+print("Filas y Columnas:", datos.shape)     # cuántas filas y columnas hay
+print("Nombres de las columnas:", list(datos.columns))  # la lista de nombres de las columnas 
+ 
