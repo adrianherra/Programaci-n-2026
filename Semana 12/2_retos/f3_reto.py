@@ -39,3 +39,4 @@ registro_2020 = datos[filtro]
 print(f"Nacimientos desde {MI_ANIO}: \n", desde_mi_anio) 
 print("Muchas defunciones: \n", muchas_defunciones)
 print("Registro 2020: \n", registro_2020)
+ 
