@@ -36,7 +36,7 @@ orillas = datos[filtro]
 filtro = (datos["Año"] >= 2000) | (datos["Nacimientos"].between(70000,75000))
 intermedios = datos[filtro]
 
-print("Años 2000: \n", dos_mil)
-print("Criticos: \n", criticos)
-print("Orillas: \n", orillas)
-print("Intermedios: \n", intermedios)
+print("Años 2000:", len(dos_mil))
+print("Criticos: ", len(criticos))
+print("Orillas: ", len(orillas))
+print("Intermedios: ", len(intermedios))
