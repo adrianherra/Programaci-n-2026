@@ -15,8 +15,8 @@ Ejecute desde la carpeta material_estudiante:  python 1_filtros_pandas/nivel_5_f
 import pandas as pd
 
 from pathlib import Path 
-
-
+  
+  
 def cargar_notas(ruta):
     """Lee el CSV y devuelve el DataFrame."""
     ARCHIVO_CSV = Path(__file__).with_name(ruta) 

@@ -11,14 +11,17 @@ from pathlib import Path
   
 def cargar_notas(ruta = "Leads.csv"):
     """Lee el CSV y devuelve el DataFrame."""
-    ARCHIVO_CSV = Path(__file__).parent / ruta  #asignación de la ruta del archivo
-    datos = pd.read_csv(ARCHIVO_CSV) #carga el archivo  
-    return datos  # devuelve el DataFrame
-
+    try:
+        ARCHIVO_CSV = Path(__file__).parent / ruta  #asignación de la ruta del archivo
+        datos = pd.read_csv(ARCHIVO_CSV) #carga el archivo
+        return datos # devuelve el Dataframe
+    except FileNotFoundError:
+        print(f"No encontramos el archivo: {ARCHIVO_CSV}")
+        return None  # devuelve el None
 
 if __name__ == "__main__":
     datos = cargar_notas()
-    print("Filas:", datos.head())
+    if datos is not None:
+        print("Datos: \n", datos.head())
  
-
 
