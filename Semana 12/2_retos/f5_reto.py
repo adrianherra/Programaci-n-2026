@@ -54,3 +54,4 @@ anio_menor_saldo = datos.loc[filtro]
 print(f"El año con menor saldo es: {anio_menor_saldo['Año']:.0f} con un saldo de: {anio_menor_saldo['Saldo']:,.0f}")
 
 
+ 

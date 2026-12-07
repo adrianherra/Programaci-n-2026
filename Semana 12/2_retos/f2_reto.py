@@ -39,5 +39,5 @@ print(f"Total de defunciones: {total_defunciones}")
 print(f"Promedio de defunciones: {promedio_defunciones}")
 print(f"Maximo de defunciones: {max_defunciones}")
 print(f"Minimo de defunciones: {min_defunciones}")
-   
+    
     

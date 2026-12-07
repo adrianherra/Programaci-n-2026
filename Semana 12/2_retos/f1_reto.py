@@ -33,6 +33,6 @@ ultimos_anios = datos.tail(5)
 print("Total filas", total_filas)
 print("Primer año:", primer_anio)
 print("Último año:", ultimo_anio)
-print("Últimos 5 registros:\n", ultimos_anios)
+print("Últimos 5 registros:\n", ultimos_anios) 
 
 
