@@ -6,7 +6,6 @@
 """
 
 import pandas as pd
-import numpy as np
 from pathlib import Path
   
 def cargar_datos(ruta = "Leads.csv"):
