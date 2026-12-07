@@ -33,3 +33,4 @@ muchos_nacimientos = datos[filtro]
 print("Datos desde el 2010: \n", desde_2010) 
 print("Muchos nacimientos: \n", muchos_nacimientos)
 
+ 

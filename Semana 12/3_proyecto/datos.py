@@ -20,3 +20,28 @@ Compruebe: python verificar.py datos
 
 # Escriba TODO su código debajo de esta línea
 
+import pandas as pd
+from pathlib import Path
+  
+def cargar_datos(ruta = "nacimientos_defunciones.csv"):
+    """Lee el CSV y devuelve el DataFrame."""
+    try:
+        ARCHIVO_CSV = Path(__file__).parent / ruta  #asignación de la ruta del archivo
+        datos = pd.read_csv(ARCHIVO_CSV) #carga el archivo
+        return datos # devuelve el Dataframe
+    except FileNotFoundError:
+        print(f"No encontramos el archivo: {ARCHIVO_CSV}")
+        return None  # devuelve el None
+
+def agregar_saldo(datos):
+    """Funcion para agregar la columna Saldo al Dataframe datos"""
+    datos["Saldo"] = datos["Nacimientos"] - datos["Defunciones"]    
+    return datos #devuelve el dataframe con la columna Saldo
+
+if __name__ == "__main__":
+    datos = cargar_datos()
+    datos = agregar_saldo(datos)
+    if datos is not None:
+        print("Datos: \n", datos.head())
+ 
+

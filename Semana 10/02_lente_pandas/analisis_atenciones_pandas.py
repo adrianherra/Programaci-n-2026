@@ -24,7 +24,7 @@ def concluir(atenciones):
     print("Minutos espera Promedio:", atenciones["minutos_espera"].mean())
     print("Minutos espera Moda:", atenciones["minutos_espera"].mode())
     print("Minutos espera Media:", atenciones["minutos_espera"].median())
-
+  
 try:
     #antenciones = pd.read_csv(ARCHIVO_CSV, encoding='utf-8', sep=',')
     atenciones = pd.read_csv(ARCHIVO_CSV)
