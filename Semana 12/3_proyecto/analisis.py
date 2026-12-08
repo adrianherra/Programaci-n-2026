@@ -29,7 +29,7 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
-from datos import cargar_datos
+from datos import cargar_datos, agregar_saldo
  
 
 def filtrar_periodo(datos, inicio, fin):
@@ -59,7 +59,10 @@ def anio_mayor(datos, columna):
 
 if __name__ == "__main__":
     datos = cargar_datos()
+    datos = agregar_saldo(datos) 
     if datos is not None:
         periodo = filtrar_periodo(datos, 1960,1962)
+        saldo_menor = anios_saldo_menor(datos,33000)
         print(periodo)
+        print(saldo_menor.head())
 
