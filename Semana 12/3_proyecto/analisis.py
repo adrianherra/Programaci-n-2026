@@ -29,4 +29,37 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
+from datos import cargar_datos
+ 
+
+def filtrar_periodo(datos, inicio, fin):
+    filtro = (datos["Año"] >= inicio) & (datos["Año"] <= fin)
+    return datos.loc[filtro]
+  
+def anios_saldo_menor(datos, limite):
+    filtro = datos['Saldo'] < limite 
+    columnas = ['Año','Saldo']
+    datos = datos.loc[filtro,columnas] 
+    return datos
+
+def resumen(datos):
+    resultado = {
+        "anios": len(datos),
+        "total_nacimientos": datos["Nacimientos"].sum(),
+        "total_defunciones": datos["Defunciones"].sum(),
+        "promedio_nacimientos": datos["Nacimientos"].mean()
+    }       
+    return resultado
+
+def anio_mayor(datos, columna):
+    fila = datos.loc[datos[columna].idxmax()]
+    datos = (fila["Año"], fila[columna])
+    return datos
+
+
+if __name__ == "__main__":
+    datos = cargar_datos()
+    if datos is not None:
+        periodo = filtrar_periodo(datos, 1960,1962)
+        print(periodo)
 

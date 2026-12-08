@@ -8,7 +8,7 @@
 import pandas as pd
 from pathlib import Path
   
-def cargar_datos(ruta = "Leads.csv"):
+def cargar_datos(ruta):
     """Lee el CSV y devuelve el DataFrame."""
     try:
         ARCHIVO_CSV = Path(__file__).parent / ruta  #asignación de la ruta del archivo
@@ -18,9 +18,20 @@ def cargar_datos(ruta = "Leads.csv"):
         print(f"No encontramos el archivo: {ARCHIVO_CSV}")
         return None  # devuelve el None
 
-if __name__ == "__main__":
-    datos = cargar_datos()
+def prospectos(ruta = "Leads.csv"):
+    datos = cargar_datos(ruta)
     if datos is not None:
-        print("Datos: \n", datos.head())
- 
+        filtro = ['Sede','Estado', 'Origen','Carrera','Fecha']
+        datos = datos[filtro]
+        return datos
+    else:
+        return None  
 
+
+if __name__ == "__main__":
+    prospectos = prospectos()
+    if prospectos is not None:
+        print("Datos: \n", prospectos.head())
+ 
+    
+  

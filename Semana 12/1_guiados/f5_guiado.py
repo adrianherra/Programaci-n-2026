@@ -40,7 +40,7 @@ print("Nacimientos de datos ordenados por Saldo:\n",ordenados.head())
 filtro = datos["Saldo"].idxmin()
 
 anio_min = datos.loc[filtro]
-
+ 
 print(f"El año con menor saldo es: {anio_min['Año']} con un saldo de: {anio_min['Saldo']:,.0f}")
 
 filtro = datos["Saldo"].idxmax()

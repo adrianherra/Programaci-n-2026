@@ -2,7 +2,7 @@
 
 from lector_csv import cargar_atenciones
   
- 
+  
 def explorar_atenciones(atenciones):
     """Decisión 1: ¿qué leímos y cuántas atenciones hay?"""
     # Contamos las filas con un for. Luego miramos los campos de la primera.
