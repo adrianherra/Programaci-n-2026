@@ -38,6 +38,8 @@ from datos import preparar_datos
 
 from analisis import (resumen, filtrar_periodo, anios_saldo_menor, anio_mayor, top_defunciones)
 
+import matplotlib.pyplot as plt
+
 def main():  
    df = preparar_datos()
    if df is None:

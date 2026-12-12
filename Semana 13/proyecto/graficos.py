@@ -40,13 +40,14 @@ import matplotlib.pyplot as plt
 def graficar_tendencias(df):
   serie_x = "Año"
   filtro = ["Nacimientos","Defunciones"]
-  ejes = df.plot(x = serie_x, y = filtro,
+  grafico = df.plot(x = serie_x, y = filtro,
                  title = "Nacimientos y Defunciones en Costa Rica",
                  xlabel = "Año", ylabel = "Cantidad",
                  figsize = (10,6))
-  plt.show()
+  return grafico
 
 if __name__ == "__main__":
      from datos import preparar_datos
      df = preparar_datos()
      print("\nResumen:", graficar_tendencias(df))
+     plt.show()
