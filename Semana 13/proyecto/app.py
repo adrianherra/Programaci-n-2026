@@ -38,6 +38,8 @@ from datos import preparar_datos
 
 from analisis import (resumen, filtrar_periodo, anios_saldo_menor, anio_mayor, top_defunciones)
 
+from graficos import graficar_tendencias
+
 import matplotlib.pyplot as plt
 
 def main():  
@@ -98,7 +100,8 @@ def main():
             print("\n--- TOP 5 DE DEFUNCIONES ---")
             print(top5)  
          elif opcion == "6":
-            pass
+            graficar_tendencias(df)
+            plt.show()
          elif opcion == "7":
             pass
          elif opcion == "0":
