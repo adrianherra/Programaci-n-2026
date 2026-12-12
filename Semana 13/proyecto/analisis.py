@@ -43,3 +43,38 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
+
+def resumen(df):
+     resumen = {
+          "anios": len(df),
+          "total_nacimientos": int(df["Nacimientos"].sum()),
+          "total_defunciones": int(df["Defunciones"].sum()),
+          "promedio_nacimientos": float(df["Nacimientos"].mean())
+     }       
+     return resumen
+
+def filtrar_periodo(df, inicio, fin):
+    filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
+    return df.loc[filtro]
+  
+def anios_saldo_menor(df, limite):
+    filtro = df['Saldo'] < limite 
+    columnas = ['Año','Saldo']
+    df = df.loc[filtro,columnas] 
+    return df
+
+def anio_mayor(df, columna):
+    fila = df.loc[df[columna].idxmax()]
+    df = (fila["Año"], fila[columna])
+    return df
+
+def top_defunciones(df):
+    """¿Cuáles son los 5 años con más defunciones?"""
+    columnas = ["Año", "Defunciones"]
+    top5 = df[columnas].sort_values("Defunciones", ascending=False)
+    return top5.head(5)
+
+if __name__ == "__main__":
+     from datos import preparar_datos
+     df = preparar_datos()
+     print("\nResumen:",resumen(df))
