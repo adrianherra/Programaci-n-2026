@@ -1,37 +1,43 @@
 """
     UNIVERSIDAD CASTRO CARAZO
     PROYECTO FINAL: Analisis de datos de los leads - Salesforce
-    NOMBRE: Adrián Herra Vargas
-    FECHA: 07 Diciembre 2026
+    
+    Nombre: Adrián Herra Vargas
+    Archivo: datos.py
+    Versión: 1.0
 """
-
-import pandas as pd
 from pathlib import Path
+import pandas as pd
+
+RUTA = Path(__file__).parent / "Leads.csv"
   
 def cargar_datos(ruta):
     """Lee el CSV y devuelve el DataFrame."""
     try:
-        ARCHIVO_CSV = Path(__file__).parent / ruta  #asignación de la ruta del archivo
-        datos = pd.read_csv(ARCHIVO_CSV) #carga el archivo
-        return datos # devuelve el Dataframe
+        datos = pd.read_csv(ruta) 
+        return datos 
     except FileNotFoundError:
-        print(f"No encontramos el archivo: {ARCHIVO_CSV}")
-        return None  # devuelve el None
+        print(f"No se encontro el archivo: {ruta}")
+        return None
 
-def prospectos(ruta = "Leads.csv"):
-    datos = cargar_datos(ruta)
-    if datos is not None:
-        filtro = ['Sede','Estado', 'Origen','Carrera','Fecha']
-        datos = datos[filtro]
-        return datos
-    else:
-        return None  
+def agregar_anio_mes(df):
+     if not df is None:
+        df["Fecha"] = pd.to_datetime(df["Fecha"],dayfirst=True)
+        
+        df["Anio"] = df["Fecha"].dt.year
+        df["Mes"] = df["Fecha"].dt.month
+        
+        columnas = ["Sede", "Carrera", "Origen", "Estado", "Anio", "Mes"]
+        df = df.loc[:,columnas]
+     return df 
 
+def preparar_datos():
+     datos = cargar_datos(RUTA)
+     datos = agregar_anio_mes(datos)
+     return datos  
 
 if __name__ == "__main__":
-    prospectos = prospectos()
-    if prospectos is not None:
-        print("Datos: \n", prospectos.head())
- 
+    print("Este es datos.py: la unica puerta de entrada a los datos")
+    print(preparar_datos().head())
     
-  
+   
