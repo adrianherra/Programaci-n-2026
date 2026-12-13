@@ -6,3 +6,13 @@
     Archivo: app.py
     Versión: 1.0
 """
+import streamlit as st
+
+from datos import preparar_datos
+
+def main():
+    pass
+
+ 
+if __name__ == "__main__":
+    main()    

@@ -8,9 +8,9 @@
 """
 from pathlib import Path
 import pandas as pd
-
+ 
 RUTA = Path(__file__).parent / "Leads.csv"
-  
+   
 def cargar_datos(ruta):
     """Lee el CSV y devuelve el DataFrame."""
     try:
@@ -26,6 +26,35 @@ def agregar_anio_mes(df):
         
         df["Anio"] = df["Fecha"].dt.year
         df["Mes"] = df["Fecha"].dt.month
+        
+        # Limpiar nombres de sedes
+        df["Sede"] = (
+            df["Sede"]
+            .str.strip()
+            .str.upper()
+        )
+        
+        # Limpiar nombres de carreras
+        df["Carrera"] = (
+            df["Carrera"]
+            .str.replace(r"\s*\[[^\]]*\]", "", regex=True)
+            .str.strip()
+            .str.upper()
+        )
+        
+        # Limpiar nombres de estados
+        df["Estado"] = (
+            df["Estado"]
+            .str.strip()
+            .str.upper()
+        )
+        
+        # Limpiar nombres de origenes
+        df["Origen"] = (
+            df["Origen"]
+            .str.strip()
+            .str.upper()
+        )
         
         columnas = ["Sede", "Carrera", "Origen", "Estado", "Anio", "Mes"]
         df = df.loc[:,columnas]
