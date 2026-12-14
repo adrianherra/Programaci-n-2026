@@ -17,8 +17,7 @@ from graficos import (
     mostrar_detalle,
     grafico_barras,
     grafico_pastel,
-    grafico_categoria,
-    grafico_sede
+    grafico_categoria
 )
 
 
@@ -350,12 +349,6 @@ def main():
                 st.write(carrera)
 
             st.divider()
-
-            # =====================================
-            # TABLA Y GRÁFICO
-            # =====================================
-
-            grafico_sede(resultado)
 
         else:
             st.info(

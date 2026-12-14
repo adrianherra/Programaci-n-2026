@@ -127,32 +127,3 @@ def grafico_categoria(resultado, categoria):
     )
 
 
-def grafico_sede(resultado):
-
-    if resultado is None:
-        st.info("No hay datos para mostrar.")
-        return
-
-    sede, carrera, cantidad = resultado
-
-    df = pd.DataFrame({
-        "Sede": [sede],
-        "Carrera": [carrera],
-        "Cantidad": [cantidad]
-    })
-
-    st.subheader("Detalle del resultado")
-
-    st.dataframe(
-        df,
-        hide_index=True,
-        use_container_width=True
-    )
-
-    st.subheader("Gráfico de barras")
-
-    st.bar_chart(
-        df,
-        x="Carrera",
-        y="Cantidad"
-    )
