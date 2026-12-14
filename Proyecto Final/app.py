@@ -13,16 +13,15 @@ from datos import preparar_datos
 from analisis import resumen
 #from graficos import grafico_barras, mostrar_detalle
 
-# Configuración de la página
-st.set_page_config(
-    page_title="Universidad Castro Carazo",
-    page_icon="🎓",
-    layout="wide"
-)
-
-
 
 def main():
+    # Configuración de la página
+    st.set_page_config(
+        page_title="Universidad Castro Carazo",
+        page_icon="🎓",
+        layout="wide"
+    )    
+    
     # Encabezado
     logo = Path(__file__).parent / "logo.png"
 

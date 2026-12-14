@@ -102,6 +102,6 @@ if __name__ == "__main__":
      from datos import preparar_datos
      df = preparar_datos()
      print("\nResumen:",resumen(df,2026,10))
-     print("\nTop 5 por Carrera:",por_categoria(df,"Carrera",2026,7))   
-     print(por_sede(df,None,None,0))
-     
+     #print("\nTop 5 por Carrera:",por_categoria(df,"Carrera",2026,7))   
+     #print(por_sede(df,None,None,0))
+      
