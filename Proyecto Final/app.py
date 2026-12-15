@@ -12,7 +12,7 @@ import streamlit as st
 
 from datos import preparar_datos
 from analisis import resumen, por_categoria, por_sede
-
+ 
 from graficos import (
     mostrar_detalle,
     grafico_barras,
@@ -117,12 +117,20 @@ def main():
     # CONVERTIR FILTROS
     # =====================================
 
-    if anio == "Todos":
-        anio = None
+    TODOS = {
+        "Todos": None
+    }
+    
+    anio = TODOS.get(anio, anio)
+    mes = TODOS.get(mes, mes)
+    #if anio == "Todos":
+    #    anio = None
 
-    if mes == "Todos":
-        mes = None
-
+    #if mes == "Todos":
+    #    mes = None
+    
+    
+       
     # =====================================
     # OPCIÓN RESUMEN
     # =====================================
