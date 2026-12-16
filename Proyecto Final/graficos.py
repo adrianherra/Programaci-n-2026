@@ -11,7 +11,11 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-
+"""
+    Funciones para mostrar gráficos y detalles de los datos en la aplicación Streamlit.
+    datos: Diccionario con los datos a mostrar.
+    columna: Nombre de la columna para mostrar en el detalle.
+"""
 def mostrar_detalle(datos, columna):
 
     df = pd.DataFrame(
@@ -25,7 +29,11 @@ def mostrar_detalle(datos, columna):
         use_container_width=True
     )
 
-
+"""
+    Función para mostrar un gráfico de barras en la aplicación Streamlit.
+    datos: Diccionario con los datos a mostrar.
+    titulo: Título del gráfico.
+"""
 def grafico_barras(datos, titulo):
 
     st.subheader(titulo)
@@ -45,7 +53,11 @@ def grafico_barras(datos, titulo):
         y="Cantidad"
     )
 
-
+"""
+    Función para mostrar un gráfico de pastel en la aplicación Streamlit.
+    datos: Diccionario con los datos a mostrar.
+    titulo: Título del gráfico.
+"""
 def grafico_pastel(datos, titulo):
 
     st.subheader(titulo)
@@ -76,7 +88,11 @@ def grafico_pastel(datos, titulo):
         use_container_width=True
     )
 
-
+"""
+    Función para mostrar un gráfico de barras y un gráfico de pastel en la aplicación Streamlit.
+    resultado: DataFrame con los datos a mostrar.
+    categoria: Nombre de la columna para mostrar en el detalle.
+"""
 def grafico_categoria(resultado, categoria):
 
     if resultado is None or resultado.empty:

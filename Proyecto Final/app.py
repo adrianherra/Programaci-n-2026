@@ -12,7 +12,12 @@ import streamlit as st
 
 from datos import preparar_datos
 from analisis import resumen, por_categoria, por_sede
- 
+
+"""
+    Funciones para mostrar gráficos y detalles de los datos en la aplicación Streamlit.
+    datos: Diccionario con los datos a mostrar.
+    columna: Nombre de la columna para mostrar en el detalle.
+"""
 from graficos import (
     mostrar_detalle,
     grafico_barras,
@@ -20,10 +25,10 @@ from graficos import (
     grafico_categoria
 )
 
-    """
-        Función principal de la aplicación Streamlit.
-        Configura la página, carga los datos y muestra las opciones de análisis.
-    """
+"""
+    Función principal de la aplicación Streamlit.
+    Configura la página, carga los datos y muestra las opciones de análisis.
+"""
 def main():
 
     # =====================================
@@ -360,9 +365,9 @@ def main():
                 "No hay datos disponibles para los filtros seleccionados."
             )
 
-    """
-        función principal de la aplicación Streamlit.
-        Configura la página, carga los datos y muestra las opciones de análisis.
-    """
+"""
+    función principal de la aplicación Streamlit.
+    Configura la página, carga los datos y muestra las opciones de análisis.
+"""
 if __name__ == "__main__":
     main()

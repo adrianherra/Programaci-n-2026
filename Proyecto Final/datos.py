@@ -12,8 +12,8 @@ import pandas as pd
 RUTA = Path(__file__).parent / "Leads.csv"
 
 """
-Funcion para cargar y preparar los datos de los leads.
-ruta: Ruta del archivo CSV que contiene los datos de los leads.
+    Funcion para cargar y preparar los datos de los leads.
+    ruta: Ruta del archivo CSV que contiene los datos de los leads.
 """
 def cargar_datos(ruta):
     """Lee el CSV y devuelve el DataFrame."""
@@ -25,8 +25,8 @@ def cargar_datos(ruta):
         return None
 
 """
-Función para agregar columnas de año y mes, y limpiar los nombres de sedes, carreras, estados y origenes.
-df: DataFrame con los datos de los leads.
+    Función para agregar columnas de año y mes, y limpiar los nombres de sedes, carreras, estados y origenes.
+    df: DataFrame con los datos de los leads.
 """
 def agregar_anio_mes(df):
      if not df is None:
