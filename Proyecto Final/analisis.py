@@ -9,6 +9,12 @@
 import numpy as np
 import pandas as pd
 
+"""
+    Función para generar un resumen de los datos de los leads.
+    df: DataFrame con los datos de los leads.
+    anio: Año específico para filtrar los datos (opcional).
+    mes: Mes específico para filtrar los datos (opcional).
+"""
 def resumen(df, anio=None, mes=None):
     if anio is not None and mes is not None:
         df = df.loc[(df["Anio"] == anio) & (df["Mes"] == mes)]
@@ -39,6 +45,13 @@ def resumen(df, anio=None, mes=None):
      }       
     return resumen
 
+"""
+    Función para obtener el top 5 de una categoría específica.
+    df: DataFrame con los datos de los leads.
+    categoria: Nombre de la columna para agrupar los datos.
+    anio: Año específico para filtrar los datos (opcional).
+    mes: Mes específico para filtrar los datos (opcional).
+"""
 def por_categoria(df, categoria, anio=None, mes=None):
     try:
        # Filtrar por año y mes
@@ -74,6 +87,13 @@ def por_categoria(df, categoria, anio=None, mes=None):
         print(f"Error: La columna {error} no existe.")
         return None
 
+"""
+    Función para obtener la sede y carrera con mayor o menor cantidad de leads.
+    df: DataFrame con los datos de los leads.
+    anio: Año específico para filtrar los datos (opcional).
+    mes: Mes específico para filtrar los datos (opcional).
+    indice: 1 para obtener la mayor cantidad, 0 para obtener la menor cantidad.
+"""
 def por_sede(df, anio=None, mes=None, indice=1):
     if anio is not None and mes is not None:
         df = df.loc[(df["Anio"] == anio) & (df["Mes"] == mes)]
@@ -98,6 +118,9 @@ def por_sede(df, anio=None, mes=None, indice=1):
         return None
     return (sede, carrera, cantidad)
    
+"""
+    Bloque principal para ejecutar el análisis de datos.
+"""   
 if __name__ == "__main__":
      from datos import preparar_datos
      df = preparar_datos()

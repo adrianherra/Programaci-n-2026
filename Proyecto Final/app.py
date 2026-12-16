@@ -20,7 +20,10 @@ from graficos import (
     grafico_categoria
 )
 
-
+    """
+        Función principal de la aplicación Streamlit.
+        Configura la página, carga los datos y muestra las opciones de análisis.
+    """
 def main():
 
     # =====================================
@@ -123,12 +126,6 @@ def main():
     
     anio = TODOS.get(anio, anio)
     mes = TODOS.get(mes, mes)
-    #if anio == "Todos":
-    #    anio = None
-
-    #if mes == "Todos":
-    #    mes = None
-    
     
        
     # =====================================
@@ -363,6 +360,9 @@ def main():
                 "No hay datos disponibles para los filtros seleccionados."
             )
 
-
+    """
+        función principal de la aplicación Streamlit.
+        Configura la página, carga los datos y muestra las opciones de análisis.
+    """
 if __name__ == "__main__":
     main()
