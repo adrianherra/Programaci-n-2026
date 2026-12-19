@@ -59,10 +59,11 @@ if __name__ == "__main__":
      #TODO Aquí va el código de pruebas de este modulo
      # Pruebas del requisito 1
     print("REQUISITO 1: Conversión de kWh a GWh")
-    print(a_gwh(4562000))
-    print(a_gwh(1605016))
+    print(a_gwh(190576765))
     
     # Pruebas del requisito 2
     print("\nREQUISITO 2: Validación de año")
     anio_cr26 = pedir_anio(2019, 2026)
+    print("Año seleccionado:", anio_cr26)
+    anio_cr26 = pedir_anio("hola", 2026)
     print("Año seleccionado:", anio_cr26)

@@ -88,7 +88,7 @@ if __name__ == "__main__":
      datos_cr26 = preparar_datos()
      if datos_cr26 is not None:
         print("REQUISITO 4: RESUMEN")
-        print(resumen(datos_cr26)) 
+        print(resumen(datos_cr26))  
                
         print("Planta con mayor producción en 2020:")
         print(planta_record(datos_cr26, 2020))

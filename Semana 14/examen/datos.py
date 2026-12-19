@@ -71,8 +71,26 @@ def agregar_total(datos):
    
 # Pruebas de la función preparar_datos
 if __name__ == "__main__":
-    print("Este es datos.py: la unica puerta de entrada a los datos")
-    print(preparar_datos().head())
-   
 
+    datos_cr26 = preparar_datos()
+
+    if datos_cr26 is not None:
+
+        print("Primeras filas del CSV:")
+        print(datos_cr26.head())
+
+        # Filtrar nuestra planta y año
+        planta_cr26 = datos_cr26.loc[
+            (datos_cr26["Año"] == 2020) &
+            (datos_cr26["Planta"] == "Miravalles III") &
+            (datos_cr26["Fuente"] == "Geotérmica")
+        ]
+
+        # Contar los registros
+        print("\nCantidad de filas:", len(planta_cr26))
+
+        # Mostrar los meses registrados
+        print("Meses registrados:", sorted(planta_cr26["Mes"].unique().tolist()))
+     
+  
  
