@@ -13,7 +13,7 @@ La prueba cambia según **el último dígito de nuestra cédula**: nuestro año,
 3. Seguimos con el siguiente archivo. El orden sugerido es el del árbol de abajo, porque `analisis.py`, `graficos.py` y `app.py` usan la tabla de `datos.py`. Si nos atascamos, pasamos al otro y volvemos: si nuestro `datos.py` no funciona, igual se revisan los demás.
 4. Al final, hacemos la defensa escrita (sección 3) y reunimos las evidencias.
 
-```text
+```text   
 material_estudiante/
 ├── INSTRUCCIONES_PRUEBA.md
 ├── Plantilla_Entrega_Prueba_Semana_14.docx

@@ -36,10 +36,33 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+# Función que convierte kWh a GWh
+def a_gwh(kwh):
+    resultado_cr26 = kwh / 1000000
+    return round(resultado_cr26, 1)
 
+# Función que pide un año dentro de un rango
+def pedir_anio(minimo, maximo):
+    while True:
+        try:
+            anio_cr26 = int(input("Ingrese un año: "))
 
+            if minimo <= anio_cr26 <= maximo:
+                return anio_cr26
+            else:
+                print(f"El año debe estar entre {minimo} y {maximo}.")
 
+        except ValueError:
+            print("Error: debe ingresar un año válido en números enteros.")
 
 if __name__ == "__main__":
-     pass
      #TODO Aquí va el código de pruebas de este modulo
+     # Pruebas del requisito 1
+    print("REQUISITO 1: Conversión de kWh a GWh")
+    print(a_gwh(4562000))
+    print(a_gwh(1605016))
+    
+    # Pruebas del requisito 2
+    print("\nREQUISITO 2: Validación de año")
+    anio_cr26 = pedir_anio(2019, 2026)
+    print("Año seleccionado:", anio_cr26)

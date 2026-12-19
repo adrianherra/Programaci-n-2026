@@ -37,3 +37,42 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+from pathlib import Path
+import pandas as pd
+
+
+RUTA = Path(__file__).parent / "generacion_electrica_cr.csv"
+
+# Función que carga los datos desde un CSV y devuelve un DataFrame  
+def cargar_datos(ruta):
+    """Lee el CSV y devuelve el DataFrame."""
+    try:
+        datos = pd.read_csv(ruta) 
+        return datos 
+    except FileNotFoundError:
+        print(f"No se encontro el archivo: {ruta}")
+        return None
+
+# Función carga los datos y agrega una columna que se llama "Energia_Total" que suma los tres periodos 
+def preparar_datos():
+     datos_cr26 = cargar_datos(RUTA)
+     
+     if datos_cr26 is None:
+        return None
+     
+     datos_cr26 = agregar_total(datos_cr26)
+     return datos_cr26
+
+# Función que agrega una columna "Energia_Total" que suma los tres periodos
+def agregar_total(datos):
+     if not datos is None:
+          datos["Energia_Total"] = datos["Energia_Punta"] + datos["Energia_Valle"] + datos["Energia_Noche"]
+     return datos
+   
+# Pruebas de la función preparar_datos
+if __name__ == "__main__":
+    print("Este es datos.py: la unica puerta de entrada a los datos")
+    print(preparar_datos().head())
+   
+
+ 
