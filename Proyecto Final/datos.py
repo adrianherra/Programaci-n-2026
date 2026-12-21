@@ -52,7 +52,7 @@ def agregar_anio_mes(df):
         
         # Limpiar nombres de estados
         df["Estado"] = (
-            df["Estado"]
+                df["Estado"]
             .str.strip()
             .str.upper()
         )
