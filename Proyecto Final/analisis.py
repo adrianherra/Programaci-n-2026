@@ -8,7 +8,7 @@
 """    
 import numpy as np
 import pandas as pd
-
+ 
 """
     Función para generar un resumen de los datos de los leads.
     df: DataFrame con los datos de los leads.

@@ -14,7 +14,7 @@ Aplicación desarrollada en Python utilizando Pandas, Matplotlib y Streamlit par
 
 📋 Descripción
 El proyecto permite analizar datos, aplicar filtros y visualizar resultados mediante indicadores, tablas y gráficos.
-Funcionalidades
+cdFuncionalidades basados en la Medición indicadores de casos creados como prospectos en la plataforma Salesforce de la Universidad Castro Carazo, el objetivo es analizar, cuales carreras y sedes tiene más auge a nivel de prospectación.   
 
 - Carga y procesamiento de datos desde archivos CSV.
 - Limpieza y preparación de la información.
