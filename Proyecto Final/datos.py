@@ -5,7 +5,7 @@
     Nombre: Adrián Herra Vargas
     Archivo: datos.py
     Versión: 1.0
-"""
+""" 
 from pathlib import Path
 import pandas as pd
  
